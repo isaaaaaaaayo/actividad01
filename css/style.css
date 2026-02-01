@@ -1,0 +1,183 @@
+/* ====== CAJA DEL TÍTULO ====== */
+header {
+    position: relative;
+    background-image: url("../images/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(46, 125, 50, 0.75); 
+    z-index: 0;
+}
+
+/* Texto del header */
+header h1,
+header p {
+    position: relative;
+    z-index: 1;
+    color: #ffffff !important;
+}
+
+/* Título */
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtítulo */
+header p {
+    color: #f8bbd0 !important; 
+    font-size: 1.1rem;
+}
+
+
+/* ====== ESTILOS GENERALES ====== */
+body {
+    background-image: url("../images/fondoo.png");
+    background: linear-gradient(135deg, #b6f2c2, #e8ffe9);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ====== ENCABEZADO ====== */
+header h1 {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #ffffff !important;
+}
+
+/* ====== TARJETAS ====== */
+.card {
+    border-radius: 15px;
+    border: none;
+    background-color: #f4fff7;
+}
+
+.card shadow-sm {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+.card div[style*="chocolate"] {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #e75480 !important; 
+    margin-top: 10px;
+}
+
+/* ====== INPUTS ====== */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #9bd3ae;
+}
+
+.form-control:focus {
+    border-color: #e75480;
+    box-shadow: 0 0 0 0.2rem rgba(231, 84, 128, 0.25);
+}
+
+/* ====== BOTÓN AGREGAR ====== */
+button[style*="background: red"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #4caf50, #81c784) !important;
+    color: #fff !important;
+    font-weight: bold;
+    border: none !important;
+    transition: all 0.3s ease;
+}
+
+button[style*="background: red"]:hover {
+    background: linear-gradient(135deg, #e75480, #f48fb1) !important;
+    transform: scale(1.03);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ====== TABLA ====== */
+.table-responsive {
+    border-radius: 15px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: #66bb6a !important;
+    color: white;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+td.fw-bold {
+    color: #2e7d32;
+}
+
+.input-group button {
+    border-radius: 50%;
+}
+
+.input-group .btn-outline-secondary {
+    border-color: #81c784;
+    color: #388e3c;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: #f48fb1;
+    color: white;
+    border-color: #f48fb1;
+}
+
+/* ====== BOTÓN QUITAR ====== */
+.btn-outline-danger {
+    border-radius: 20px;
+}
+
+.btn-outline-danger:hover {
+    background-color: #e75480;
+    border-color: #e75480;
+}
+
+/* ====== TOTAL ====== */
+.border-top {
+    border-color: #a5d6a7 !important;
+}
+
+.text-warning {
+    color: #e75480 !important;
+}
+
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+}
+
+img{
+    display: block;
+    margin: 0 auto 15px auto; 
+    width: 300px; 
+    height: auto;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    z-index: 1;
+    position: relative;
+}

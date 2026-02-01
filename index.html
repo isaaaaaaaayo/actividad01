@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Comics</title>
+    
+</head>
+<body>
+
+    <section id="app" class="container mt-5">
+        <header class="text-center mb-4">
+            <h1 >COMICVIBE</h1>
+            <p>tus comics en un solo lugar</p>
+        </header>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <br>
+                    <center><div>
+                        <h3>Nuevo Comic</h3></div></center>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre:</label>
+                            <input type="text" v-model="nuevoComic.nombre" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Cantidad:</label>
+                            <input type="number" v-model.number="nuevoComic.cantidad" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Precio Unitario:</label>
+                            <input type="number" v-model.number="nuevoComic.precio" class="form-control">
+                        </div>
+<button 
+style="background: red; color: gold; border: 5px outset orange;"
+  @click="agregarProducto" 
+  :disabled="!formularioValido">
+    Agregar al Inventario
+</button>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="table-responsive bg-white p-3 shadow-sm rounded">
+                    <table class="table align-middle">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>Acción</th>
+                                <th>Cantidad</th>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                                <th>Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in inventario" :key="index">
+                                <td>
+                                    <button @click="eliminar(index)" class="btn btn-outline-danger btn-sm">Quitar</button>
+                                </td>
+                                <td>
+                                    <div class="input-group input-group-sm" style="width: 120px;">
+                                        <button @click="item.cantidad--" class="btn btn-outline-secondary" :disabled="item.cantidad <= 0">-</button>
+                                        <input type="text" class="form-control text-center" v-model.number="item.cantidad">
+                                        <button @click="item.cantidad++" class="btn btn-outline-secondary">+</button>
+                                    </div>
+                                </td>
+                                <td class="fw-bold">{{ item.nombre }}</td>
+                                <td>${{ item.precio }}</td>
+                                <td>${{ (item.cantidad * item.precio).toFixed(2) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="mt-4 border-top pt-3">
+                            <div class="text-end" style="min-width: 200px;">
+                                <p class="mb-1"><strong>Subtotal:</strong> ${{ subtotal.toFixed(2) }}</p>
+                                <p class="mb-1 text-muted"><strong>IVA (16%):</strong> ${{ iva.toFixed(2) }}</p>
+                                <h4 class="text-warning"><strong>Total: ${{ total.toFixed(2) }}</strong></h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <img src="images/List-Pochacco.webp" alt="pochaco">
+
+   <script src="js/Vue.JS"></script>
+   <script src="js/script.js"></script>
+</body>
